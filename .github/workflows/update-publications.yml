@@ -1,0 +1,40 @@
+name: Update publications
+
+# Every Monday at 06:23 Riyadh time (03:23 UTC), look up new papers linked to
+# your ORCID iD and open a pull request for you to review. You can also run it
+# any time from the Actions tab: "Update publications" > "Run workflow".
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Look for new publications
+        id: scan
+        env:
+          OPENALEX_MAILTO: waleed.gobi@kfupm.edu.sa
+        run: python scripts/update_publications.py --body "$RUNNER_TEMP/pr-body.md"
+
+      - name: Open a pull request
+        if: steps.scan.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/publications
+          delete-branch: true
+          commit-message: "Update publications from ORCID and OpenAlex"
+          title: "New publications found for your website"
+          body-path: ${{ runner.temp }}/pr-body.md
+          add-paths: publications.json

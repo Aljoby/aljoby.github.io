@@ -39,7 +39,7 @@
     "Parallelization of K-medoid clustering algorithm"
   ],
   "pubs": [
-    {"t":"SubByteIDS: Bit-Level Explainable Detection of Covert Channels in Modbus/TCP Networks","a":["Auwal Sani Iliyasu","Walid Aljoby","Madhan Selvapandian","Daisuke Mashima"],"v":"Engineering Research Express","tag":"ERE","y":2026,"k":"j","g":"new","doi":"10.1088/2631-8695/aec358"},
+    {"t":"SubByteIDS: Bit-Level Explainable Detection of Covert Channels in Modbus/TCP Networks","a":["Auwal Sani Iliyasu","Walid Aljoby","Madhan Selvapandian","Daisuke Mashima"],"v":"Engineering Research Express","tag":"ERE","y":2026,"k":"j","g":"sec","doi":"10.1088/2631-8695/aec358"},
     {"t":"Untangling Co-Drift: Proactive Multi-Intent Failure Prediction and Root-Cause Disambiguation for Self-Driving Networks","a":["Md. Kamrul Hossain","Walid Aljoby"],"v":"arXiv preprint","tag":"arXiv","y":2026,"k":"p","g":"ibn","ax":"2607.25989"},
     {"t":"SHACR: A Graph-Augmented Semi-Autonomous Framework for Multi-Class Conflict Resolution in Smart Home IoT Automation","a":["Leena Marghalani","Walid Aljoby","Suayb S. Arslan"],"v":"arXiv preprint","tag":"arXiv","y":2026,"k":"p","g":"iot","ax":"2606.22312"},
     {"t":"POSTER: Intent-Behavior Graphs: Detecting Permitted-but-Unintended Behavior in Serverless Applications","a":["Hind Alrubaish","Walid Aljoby"],"v":"ACM SIGSAC Conference on Computer and Communications Security (CCS), poster","tag":"CCS","y":2026,"k":"c","g":"sec","doi":"10.1145/3830454.3846441"},

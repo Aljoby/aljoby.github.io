@@ -43,11 +43,29 @@ def norm(text):
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
+def words(text):
+    text = re.sub(r"^\s*poster\s*:\s*", "", text or "", flags=re.I).lower()
+    return {w for w in re.findall(r"[a-z0-9]+", text) if w not in STOP}
+
+
+def prefix(text):
+    m = re.match(r"^\s*(?:poster\s*:\s*)?([^:]{3,30}):", text or "", re.I)
+    return norm(m.group(1)) if m else None
+
+
 def same_title(a, b):
-    a, b = norm(a), norm(b)
-    if not a or not b:
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
         return False
-    return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.92
+    if na == nb or difflib.SequenceMatcher(None, na, nb).ratio() >= 0.92:
+        return True
+    wa, wb = words(a), words(b)
+    overlap = len(wa & wb) / max(1, len(wa | wb))
+    # Reworded versions of one paper, e.g. an arXiv title vs the journal title:
+    # the same "Name:" before the colon and most of the words in common.
+    if prefix(a) and prefix(a) == prefix(b) and overlap >= 0.5:
+        return True
+    return overlap >= 0.85
 
 
 def arxiv_id(*texts):
@@ -235,12 +253,23 @@ def from_orcid_summary(s):
     ids = ((s.get("external-ids") or {}).get("external-id") or [])
     doi = next((clean_doi(i.get("external-id-value")) for i in ids
                 if (i.get("external-id-type") or "").lower() == "doi"), None)
-    ax = next((arxiv_id("arxiv:" + (i.get("external-id-value") or "")) for i in ids
-               if (i.get("external-id-type") or "").lower() == "arxiv"), None)
+    ax = None
+    for i in ids:
+        value = i.get("external-id-value") or ""
+        url = ((i.get("external-id-url") or {}) or {}).get("value") or ""
+        if (i.get("external-id-type") or "").lower() == "arxiv":
+            value = "arxiv:" + re.sub(r"^arxiv:", "", value, flags=re.I)
+        ax = ax or arxiv_id(value, url)
+    url = ((s.get("url") or {}) or {}).get("value") or ""
+    ax = ax or arxiv_id(doi, url)
+    if doi and doi.lower().startswith("10.48550/arxiv"):
+        doi = None
     year = (((s.get("publication-date") or {}).get("year") or {}).get("value"))
     venue = ((s.get("journal-title") or {}) or {}).get("value") or ""
     wtype = (s.get("type") or "").lower()
-    kind = "p" if wtype == "preprint" or (ax and not doi) else ("c" if "conference" in wtype else "j")
+    arxiv_venue = "arxiv" in venue.lower() or "corr" == venue.lower().strip()
+    kind = ("p" if wtype == "preprint" or arxiv_venue or (ax and not doi)
+            else ("c" if "conference" in wtype else "j"))
     if kind == "p":
         venue = "arXiv preprint"
     return title, doi, ax, {"t": title, "a": [], "v": venue or "Unknown venue",
@@ -360,7 +389,8 @@ def main():
         title, doi, ax, fallback = from_orcid_summary(summary)
         if not title or (doi and doi.lower() in seen_dois):
             continue
-        p = from_openalex(src.openalex_by_doi(doi), data) if doi else None
+        lookup = doi or ("10.48550/arXiv." + ax if ax else None)
+        p = from_openalex(src.openalex_by_doi(lookup), data) if lookup else None
         found.append(p or fallback)
         if doi:
             seen_dois.add(doi.lower())

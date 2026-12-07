@@ -32,7 +32,11 @@
   ],
   "exclude": [
     "An Improved Hybrid Bat Algorithm for Traveling Salesman Problem",
-    "C3SM: Information Assurance Based on Cryptographic Checksum with Clustering Security Management Protocol"
+    "C3SM: Information Assurance Based on Cryptographic Checksum with Clustering Security Management Protocol",
+    "Mitigating Bias in Client Selection for Federated Learning Using Verifiable Random Functions",
+    "A Robust Harmony Search Algorithm Based Markov Model for Node Deployment in Hybrid Wireless Sensor Networks",
+    "Genetic Algorithm Based Node Deployment in Hybrid Wireless Sensor Networks",
+    "Parallelization of K-medoid clustering algorithm"
   ],
   "pubs": [
     {"t":"Untangling Co-Drift: Proactive Multi-Intent Failure Prediction and Root-Cause Disambiguation for Self-Driving Networks","a":["Md. Kamrul Hossain","Walid Aljoby"],"v":"arXiv preprint","tag":"arXiv","y":2026,"k":"p","g":"ibn","ax":"2607.25989"},

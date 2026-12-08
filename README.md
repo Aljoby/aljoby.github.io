@@ -2,7 +2,8 @@
 
 Personal academic website of Walid Aljoby.
 
-- `index.html`: the page, including the photo.
+- `index.html`: the homepage, including the photo and a built-in copy of the publication list.
+- `sec521.html`: the course page for SEC 521 Network Security.
 - `publications.json`: the publication list. The page reads it when it loads.
 - `scripts/update_publications.py`: finds new papers from ORCID and OpenAlex.
 - `.github/workflows/update-publications.yml`: runs the script every Monday and opens a pull request when it finds something.
@@ -25,4 +26,4 @@ Other fields: `"sel": 1` adds a paper to Selected papers; `"tag"` is the short v
 
 To stop a paper from being suggested again, add its title to `"exclude"`. To get the † mark on a new student's name, add the name to `"students"`.
 
-The workflow only touches `publications.json`. Bio, news, teaching and the rest are edited by hand in `index.html`.
+The workflow only touches `publications.json`. The homepage shows the newer of `publications.json` and its own built-in copy, so the list never disappears. Bio, news, teaching and the rest are edited by hand in `index.html`.

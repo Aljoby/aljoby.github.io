@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEC 521 Network Security</title>
+<meta name="claude:search" content="A university course page for a graduate network security course. It gives the course description, a fifteen-week schedule listing each week's topics, labs and assignments, its two tracks, numbered assignments for each track, and textbooks. It looks like a plain, typographic course syllabus page in the style of top US university course websites.">
+<meta name="description" content="SEC 521 Network Security, a graduate course at KFUPM taught by Waleed Al-Gobi (Walid Aljoby): cryptography, TLS, IPsec, IPv6, routing and DNS security, DDoS, firewalls, intrusion detection, wireless and SDN security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal course page, same family as the homepage
+   IDEA a printed graduate syllabus: course header, then a week-by-week schedule like Stanford CS 155 or Berkeley CS 161
+   PICTURE the schedule itself: large hanging week numbers, topics, subtopics and labs
+   COLOUR white, near-black ink, the homepage's KFUPM green for links, week numbers and lab tags
+   TYPE Source Serif 4 for reading + Inter for small labels
+   LAYOUT one 900px column; weeks hang their number in a left column, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111413);--ink:light-dark(#16191b,#e7eae8);--mut:light-dark(#5a6166,#a2aaa6);--rule:light-dark(#e2e5e3,#2a302d);--acc:light-dark(#0a6b3d,#62c896);--soft:light-dark(#f3f6f4,#18201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(20px,4vw)}
+.ui{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+section{padding:36px 0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;padding-top:14px;padding-bottom:12px;font-size:14px}
+.top a{color:var(--mut)}.top a:hover{color:var(--acc)}
+.head{padding:40px 0 6px}
+.code{font:600 15px Inter,system-ui,sans-serif;color:var(--acc);margin:0 0 6px}
+h1{font-size:clamp(34px,5vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:22px 0 0;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:15px}
+.meta dt{font:500 13px Inter,system-ui,sans-serif;color:var(--mut);margin:0 0 2px}
+.meta dd{margin:0}
+@media(max-width:640px){.meta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><div class="wrap ui"><a href="index.html">Walid Aljoby</a><span><a href="#about">About</a> &nbsp; <a href="#tracks">Tracks</a> &nbsp; <a href="#schedule">Schedule</a> &nbsp; <a href="#assignments">Assignments</a> &nbsp; <a href="#texts">Textbooks</a></span></div></header>
+
+<main class="wrap">
+<div class="head" id="about">
+  <p class="code">SEC 521 · Graduate course</p>
+  <h1>Network Security</h1>
+  <p style="margin:0;max-width:70ch">How the Internet is attacked and how it is defended, layer by layer. The course starts from the cryptographic building blocks, studies the protocols that secure real traffic (TLS, IPsec, DNSSEC, BGPsec), takes apart the attacks that break networks in practice (spoofing, route hijacking, DNS poisoning, DDoS), and covers the systems that defend them: firewalls, intrusion detection, wireless and cellular security, software-defined networking and programmable data planes. Hands-on labs put the key ideas to work on real tools and real packets.</p>
+  <dl class="meta">
+    <div><dt>Instructor</dt><dd>Waleed Al-Gobi</dd></div>
+    <div><dt>Department</dt><dd>Information and Computer Science, KFUPM</dd></div>
+    <div><dt>Programs</dt><dd>M.S. in Security and Information Assurance, Ph.D., and professional master's (MX)</dd></div>
+  </dl>
+</div>
+
+<style>
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:0}
+.tr{border:1px solid var(--rule);border-radius:6px;padding:16px 18px;background:var(--soft)}
+.tr h3{font-size:18px;font-weight:600;margin:0 0 4px}
+.tr .who{font:500 13.5px Inter,system-ui,sans-serif;color:var(--acc);margin:0 0 8px}
+.tr p{margin:0;font-size:16px}
+@media(max-width:640px){.tracks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tracks">
+  <h2>Two tracks</h2>
+  <div class="tracks">
+    <div class="tr"><h3>Research track</h3><p class="who">M.S. in Security and Information Assurance and Ph.D. students</p><p>Assessment centers on the research literature: critical reviews of recent papers from top security and networking venues, presented to the class.</p></div>
+    <div class="tr"><h3>Professional track (MX)</h3><p class="who">Master of Cybersecurity and MX in Computer Networks students</p><p>Assessment centers on practice: hands-on assignments and projects that build, attack and defend real systems with industry tools.</p></div>
+  </div>
+</section>
+
+<style>
+.wk{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.wk:first-of-type{border-top:1px solid var(--rule)}
+.num{font:600 13px Inter,system-ui,sans-serif;color:var(--mut);padding-top:5px}
+.num b{display:block;font:600 30px/1 "Source Serif 4",Georgia,serif;color:var(--acc);margin-top:4px}
+.wk h3{font-size:20px;line-height:1.25;font-weight:600;margin:0 0 6px}
+.wk ul{margin:0;padding-left:20px;font-size:16px}
+.wk li{margin:3px 0}
+.lab{margin:10px 0 0;font-size:15px}
+.lab span{display:inline-block;font:600 13px/1 Inter,system-ui,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:4px 7px;margin-right:8px;vertical-align:1px}
+.lab+.lab{margin-top:6px}
+.asg span{background:var(--acc);color:var(--bg)}
+.part{font:600 14px Inter,system-ui,sans-serif;color:var(--mut);margin:26px 0 0;padding:0 0 8px}
+@media(max-width:560px){.wk{grid-template-columns:minmax(0,1fr);gap:6px}.num b{display:inline;font-size:22px;margin:0 0 0 6px}}
+</style>
+<section id="schedule">
+  <h2>Schedule</h2>
+
+  <p class="part">Part 1: Foundations</p>
+  <div class="wk"><div class="num">Week<b>1</b></div><div>
+    <h3>Course overview and network fundamentals</h3>
+    <ul>
+      <li>Security goals: confidentiality, integrity, availability and authentication</li>
+      <li>Threat models and attacker capabilities on the network</li>
+      <li>The Internet protocol stack revisited: application, transport, network and link layers</li>
+      <li>Where security belongs in each layer, and what each layer cannot protect</li>
+    </ul>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>2</b></div><div>
+    <h3>Networking in practice</h3>
+    <ul>
+      <li>Linux networking tools for configuration, reachability and path discovery</li>
+      <li>Packet capture with tcpdump and Wireshark</li>
+      <li>Dissecting Ethernet, IP, TCP, UDP, DNS and HTTP traffic</li>
+    </ul>
+    <p class="lab"><span>Lab</span>Capturing and analyzing live protocol traffic</p>
+      <p class="lab asg"><span>MX assignment 1</span>Network utilities and packet sniffing with Wireshark</p>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>3</b></div><div>
+    <h3>Cryptography I: security goals and symmetric encryption</h3>
+    <ul>
+      <li>Security goals: confidentiality, integrity, authentication and non-repudiation</li>
+      <li>One-time pads and stream ciphers; the danger of keystream reuse</li>
+      <li>Block ciphers, AES and modes of operation (ECB, CBC, CTR)</li>
+      <li>Why encryption alone does not give integrity</li>
+    </ul>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>4</b></div><div>
+    <h3>Cryptography II: integrity, public-key cryptography and applications</h3>
+    <ul>
+      <li>Hash functions, MACs and authenticated encryption</li>
+      <li>Diffie–Hellman, RSA and digital signatures</li>
+      <li>Public-key infrastructure and certificates</li>
+      <li>Applications: one-time passwords from hash chains (S/KEY), Merkle hash trees, salted and slow password hashing against rainbow tables, commitment schemes, and fingerprinting for software integrity and deduplication</li>
+    </ul>
+    <p class="lab"><span>Lab</span>Applied cryptography with OpenSSL</p>
+      <p class="lab asg"><span>MX assignment 2</span>Cryptography problem set</p>
+  </div></div>
+
+  <p class="part">Part 2: Securing protocols, layer by layer</p>
+  <div class="wk"><div class="num">Week<b>5</b></div><div>
+    <h3>Transport layer security: SSL/TLS</h3>
+    <ul>
+      <li>The TLS handshake: negotiation, key exchange and server authentication</li>
+      <li>The record protocol: fragmentation, protection and integrity</li>
+      <li>From TLS 1.2 to TLS 1.3: what changed and why</li>
+    </ul>
+    <p class="lab"><span>Lab</span>TLS record analysis in Wireshark</p>
+      <p class="lab"><span>Lab</span>Cryptography practice with OpenSSL</p>
+    <p class="lab asg"><span>MX assignment 3</span>Implementing and configuring SSL/TLS</p>
+    <p class="lab asg"><span>MX assignment 4</span>What encryption does not hide: traffic analysis of an AI chat service</p>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>6</b></div><div>
+    <h3>Network layer security: IPsec</h3>
+    <ul>
+      <li>IPsec architecture: security associations and policy databases</li>
+      <li>Authentication Header (AH) and Encapsulating Security Payload (ESP)</li>
+      <li>Transport and tunnel modes; virtual private networks</li>
+      <li>Key exchange with IKE</li>
+    </ul>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>7</b></div><div>
+    <h3>IPv6 security</h3>
+    <ul>
+      <li>IPv6 addressing, header format and extension headers</li>
+      <li>ICMPv6 and Neighbor Discovery: spoofing and router advertisement attacks</li>
+      <li>Abuse of extension headers and fragmentation</li>
+      <li>Risks of dual-stack operation and transition mechanisms</li>
+    </ul>
+  </div></div>
+
+  <p class="part">Part 3: Attacks on the network</p>
+  <div class="wk"><div class="num">Week<b>8</b></div><div>
+    <h3>Sniffing and spoofing</h3>
+    <ul>
+      <li>Passive and active sniffing</li>
+      <li>ARP cache poisoning and man-in-the-middle attacks</li>
+      <li>IP spoofing, TCP reset injection and session hijacking</li>
+      <li>Defenses: switch protections and ingress filtering</li>
+    </ul>
+      <p class="lab asg"><span>MX assignment 5</span>Attacks on TCP/IP protocols</p>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>9</b></div><div>
+    <h3>Routing attacks and defenses</h3>
+    <ul>
+      <li>Intra-domain and inter-domain routing; how BGP works</li>
+      <li>Prefix hijacking, path manipulation and route leaks</li>
+      <li>Defenses: prefix filtering, RPKI route origin validation and BGPsec</li>
+    </ul>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>10</b></div><div>
+    <h3>DNS security and DNSSEC</h3>
+    <ul>
+      <li>DNS architecture and name resolution</li>
+      <li>Cache poisoning, including the Kaminsky attack</li>
+      <li>DNSSEC: signed records, chains of trust and authenticated denial of existence</li>
+    </ul>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>11</b></div><div>
+    <h3>Denial of service and distributed denial of service</h3>
+    <ul>
+      <li>Bandwidth, protocol and application-layer attacks</li>
+      <li>SYN floods and SYN cookies; reflection and amplification; botnets</li>
+      <li>Defenses: filtering, traceback and capability-based schemes</li>
+    </ul>
+    <p class="lab"><span>Worked example</span>SIFF capability-based DDoS defense</p>
+  </div></div>
+
+  <p class="part">Part 4: Defending networks</p>
+  <div class="wk"><div class="num">Week<b>12</b></div><div>
+    <h3>Firewalls and intrusion detection</h3>
+    <ul>
+      <li>Packet filters, stateful inspection and application-level gateways; rule-set and policy design</li>
+      <li>Network address translation and perimeter architectures</li>
+      <li>Signature-based and anomaly-based detection; host-based and network-based IDS</li>
+      <li>Measuring detectors: false alarms and the base-rate fallacy; evasion</li>
+    </ul>
+    <p class="lab asg"><span>MX assignment 6</span>Testing open-source security tools</p>
+    <p class="lab asg"><span>MX assignment 7</span>Evaluating an AI/ML-powered network security tool</p>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>13</b></div><div>
+    <h3>Wireless security: Wi-Fi, 4G and 5G</h3>
+    <ul>
+      <li>Wi-Fi security from WEP to WPA2 and WPA3; the four-way handshake; enterprise authentication</li>
+      <li>4G LTE architecture, authentication and key agreement</li>
+      <li>5G security enhancements</li>
+    </ul>
+    <p class="lab"><span>Worked example</span>Tunneling user traffic in a 4G network</p>
+  </div></div>
+  <p class="part">Part 5: Programmable networks for security</p>
+  <div class="wk"><div class="num">Week<b>14</b></div><div>
+    <h3>Software-defined networking for security</h3>
+    <ul>
+      <li>Separating the control and data planes; the OpenFlow protocol and flow tables</li>
+      <li>Implementing security policy with centralized control and flow rules</li>
+      <li>The attack surface of SDN itself</li>
+    </ul>
+    <p class="lab"><span>Lab</span>Setting up OpenFlow with Mininet and OpenDaylight; network security and management with flow rules</p>
+  </div></div>
+  <div class="wk"><div class="num">Week<b>15</b></div><div>
+    <h3>Data-plane programmability with P4</h3>
+    <ul>
+      <li>Beyond fixed-function switches: programming the data plane itself</li>
+      <li>The P4 language: headers, parsers, match-action tables, control blocks and deparsers</li>
+      <li>Compiling and running P4 programs on the BMv2 software switch</li>
+      <li>Security in the data plane: filtering and defenses at line rate</li>
+    </ul>
+    <p class="lab"><span>Lab</span>Setting up the P4 environment; writing a basic P4 forwarding program</p>
+  </div></div>
+</section>
+
+<style>
+.sub{font-size:20px;font-weight:600;margin:26px 0 4px}
+.sub:first-of-type{margin-top:0}
+.subp{margin:0 0 10px;font-size:15.5px;color:var(--mut);max-width:70ch}
+.asgs{list-style:none;margin:0;padding:0;counter-reset:a}
+.asgs li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.asgs li::before{counter-increment:a;content:counter(a);font:600 22px/1.1 "Source Serif 4",Georgia,serif;color:var(--acc)}
+.asgs b{display:block;font-weight:600;font-size:17px}
+.asgs small{color:var(--mut);font-size:15px}
+.asgs em{font:500 13px Inter,system-ui,sans-serif;font-style:normal;color:var(--mut);white-space:nowrap;padding-top:4px}
+@media(max-width:560px){.asgs li{grid-template-columns:2em minmax(0,1fr)}.asgs em{grid-column:2}}
+</style>
+<section id="assignments">
+  <h2>Assignments</h2>
+  <h3 class="sub">Research track: M.S. and Ph.D.</h3>
+  <p class="subp">Each assignment asks students to read like a reviewer: extract the threat model, judge whether the evidence supports the claims, find the attacks a defense leaves open, and teach the paper to the class.</p>
+  <ol class="asgs">
+    <li><div><b>Critical paper review: security of autonomous and collaborative LLM agents</b><small>Review one peer-reviewed paper on attacks against agents' tool use, memory, reasoning or multi-agent collaboration, or on defenses, frameworks and benchmarks, drawn from venues such as IEEE S&amp;P, USENIX Security, ACM CCS and NDSS.</small></div></li>
+    <li><div><b>Critical paper review: security of Open RAN and 5G radio access networks</b><small>Review one paper from venues such as ACM WiSec, IEEE INFOCOM and USENIX WOOT; place its attack or defense in the O-RAN architecture by component, interface and plane, and weigh the latency cost of each defense.</small></div></li>
+    <li><div><b>Reading the frontier: an atlas of intrusion detection research</b><small>Master one of thirteen recent papers (2023–2026) from IEEE S&amp;P, USENIX Security, ACM CCS and NDSS on network, host, log-based and industrial detection, attacks on detectors, and evaluation pitfalls. Students together build a shared map of the field.</small></div></li>
+  </ol>
+  <h3 class="sub">Professional track: MX</h3>
+  <p class="subp">Hands-on assignments tied to the weekly schedule, where they are marked as MX assignments.</p>
+  <ol class="asgs">
+    <li><div><b>Network utilities and packet sniffing</b><small>Configure and debug networks with Linux tools; trace paths with traceroute and map them to autonomous systems with whois; capture and dissect traffic in Wireshark.</small></div><em>Week 2</em></li>
+    <li><div><b>Cryptography problem set</b><small>Confidentiality versus integrity, key-space and key-management arithmetic, why MACs give no non-repudiation, hash properties in HMAC and signatures, RSA by hand, signature forgery and certificate validation.</small></div><em>Week 4</em></li>
+    <li><div><b>Implementing and configuring SSL/TLS</b><small>Deploy TLS at the server level with Apache and at the application level with a Python server, and compare the two approaches.</small></div><em>Week 5</em></li>
+    <li><div><b>What encryption does not hide: traffic analysis of an AI chat service</b><small>Record your own encrypted traffic to an AI assistant and, from unencrypted TLS record sizes and timing alone, infer that it is an AI service, how long it "thought" and how long its answer was.</small></div><em>Week 5</em></li>
+    <li><div><b>Attacks on TCP/IP protocols</b><small>Launch a TCP SYN flood and defend with SYN cookies; perform TCP reset and session-hijacking attacks against a live Telnet session in a three-host lab.</small></div><em>Week 8</em></li>
+    <li><div><b>Testing open-source security tools</b><small>Deploy a security tool in your own lab and test it in three scenarios, each with an attack it should catch and a normal action it should ignore; count false alarms and misses, tune a rule, retest and demo live.</small></div><em>Week 12</em></li>
+    <li><div><b>Evaluating an AI/ML-powered network security tool</b><small>Deploy an AI/ML-driven security tool, test its traffic analysis and automated alerting, and present a critical evaluation with a recorded and a live demo.</small></div><em>Week 12</em></li>
+  </ol>
+</section>
+
+<style>
+.texts{list-style:none;margin:0;padding:0}
+.texts li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.texts i{font-style:italic}
+.texts small{display:block;color:var(--mut);font-size:14.5px}
+</style>
+<section id="texts">
+  <h2>Textbooks</h2>
+  <ul class="texts">
+    <li><i>Computer Networking: A Top-Down Approach</i>, 8th edition. James F. Kurose and Keith W. Ross.<small>Network fundamentals and protocols</small></li>
+    <li><i>Introduction to Modern Cryptography</i>, 2nd edition. Jonathan Katz and Yehuda Lindell.<small>Cryptography and its applications</small></li>
+  </ul>
+  <p style="font-size:15px;color:var(--mut);margin:14px 0 0">Lecture notes, slides and lab materials are shared with enrolled students on the course site.</p>
+</section>
+</main>
+
+<style>
+.foot{margin-top:48px;border-top:1px solid var(--rule);background:var(--soft)}
+.foot .wrap{padding-top:22px;padding-bottom:26px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<footer class="foot"><div class="wrap ui"><a href="index.html">Back to Walid Aljoby's homepage</a><span style="color:var(--mut)">KFUPM, Department of Information and Computer Science</span></div></footer>
+</body>
+</html>
